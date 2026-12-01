@@ -1535,7 +1535,43 @@ jobs:
           large-packages: false
           docker-images: true
           swap-storage: false
+      - name: Configure Gradle mirror for Maven Central
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/maven-central-mirror.gradle <<'EOF'
+          def MIRROR_URL = 'https://maven-central.storage-download.googleapis.com/maven2/'
+          def CENTRAL_URL = 'https://repo.maven.apache.org/maven2/'
 
+          allprojects {
+              buildscript {
+                  repositories {
+                      // 优先使用镜像
+                      maven { url MIRROR_URL }
+                      // 保留其他必要的仓库，如 google(), gradlePluginPortal()
+                      google()
+                      gradlePluginPortal()
+                      // 最后才使用 Maven Central 作为备用
+                      mavenCentral()
+                  }
+              }
+              repositories {
+                  maven { url MIRROR_URL }
+                  google()
+                  mavenCentral()
+              }
+          }
+
+          // 对于旧版 Gradle 或特殊配置的兼容处理
+          settingsEvaluated { settings ->
+              settings.pluginManagement {
+                  repositories {
+                      maven { url MIRROR_URL }
+                      gradlePluginPortal()
+                      mavenCentral()
+                  }
+              }
+          }
+          EOF
       - name: Export GitHub Actions cache environment variables
         if: ${{ !inputs.upload-artifact }}
         uses: actions/github-script@d7906e4ad0b1822421a7e6a35d5ca353c962f410 # v6
