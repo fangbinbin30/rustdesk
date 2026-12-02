@@ -342,7 +342,8 @@ pub fn core_main() -> Option<CoreMainAction> {
             } else if args[0] == "--install-remote-printer" {
                 #[cfg(windows)]
                 if crate::platform::is_win_10_or_greater() {
-                    match remote_printer::install_update_printer(&crate::get_app_name()) {
+                    /*
+					match remote_printer::install_update_printer(&crate::get_app_name()) {
                         Ok(_) => {
                             log::info!("Remote printer installed/updated successfully");
                         }
@@ -350,6 +351,8 @@ pub fn core_main() -> Option<CoreMainAction> {
                             log::error!("Failed to install/update the remote printer: {}", e);
                         }
                     }
+					*/
+					log::info!("Remote printer installation is disabled in this custom build.");
                 } else {
                     log::error!("Win10 or greater required!");
                 }

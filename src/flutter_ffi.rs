@@ -2872,7 +2872,8 @@ pub fn main_set_common(_key: String, _value: String) {
     #[cfg(target_os = "windows")]
     if _key == "install-printer" && crate::platform::is_win_10_or_greater() {
         std::thread::spawn(move || {
-            let (success, msg) = match remote_printer::install_update_printer(&get_app_name()) {
+            /*
+			let (success, msg) = match remote_printer::install_update_printer(&get_app_name()) {
                 Ok(_) => (true, "".to_owned()),
                 Err(e) => {
                     let err = e.to_string();
@@ -2880,6 +2881,8 @@ pub fn main_set_common(_key: String, _value: String) {
                     (false, err)
                 }
             };
+			*/
+			let (success, msg) = (false, "Printer installation is disabled in this build.".to_string());
             if success {
                 // Use `ipc` to notify the server process to update the install option in the registry.
                 // Because `install_update_printer()` may prompt for permissions, there is no need to prompt again here.

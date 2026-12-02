@@ -1486,14 +1486,21 @@ class _SafetyState extends State<_Safety> with AutomaticKeepAliveClientMixin {
       setState(() {});
     }
 
-    bool value = bind.mainIsShareRdp();
+    
+	// 1. 强制默认状态为 true（已开启）
+	// bool value = bind.mainIsShareRdp();
+    bool value = true; 
+	
     return Offstage(
-      offstage: !(isWindows && bind.mainIsInstalled()),
+	  // 2. 移除 bind.mainIsInstalled() 限制，只要是 Windows 就显示
+	  //offstage: !(isWindows && bind.mainIsInstalled()),
+      offstage: !isWindows,
       child: GestureDetector(
           child: Row(
             children: [
               Checkbox(
                       value: value,
+					  // 3. 如果你想彻底锁定不可更改，把这里改为 null。如果想允许手动修改，保留原样。
                       onChanged: enabled ? (_) => onChanged(!value) : null)
                   .marginOnly(right: 5),
               Expanded(
@@ -2481,8 +2488,9 @@ class __PrinterState extends State<_Printer> {
   }
 
   Widget outgoing(BuildContext context) {
-    final isSupportPrinterDriver =
-        bind.mainGetCommonSync(key: 'is-support-printer-driver') == 'true';
+    //final isSupportPrinterDriver =
+    //    bind.mainGetCommonSync(key: 'is-support-printer-driver') == 'true';
+	final isSupportPrinterDriver = false; // 强制不支持，隐藏安装入口
 
     Widget tipOsNotSupported() {
       return Align(
