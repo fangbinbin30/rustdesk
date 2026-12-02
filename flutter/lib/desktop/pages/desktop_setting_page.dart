@@ -1028,7 +1028,9 @@ class _Safety extends StatefulWidget {
 class _SafetyState extends State<_Safety> with AutomaticKeepAliveClientMixin {
   @override
   bool get wantKeepAlive => true;
-  bool locked = bind.mainIsInstalled();
+  // bool locked = bind.mainIsInstalled();
+  // bool locked = true; // 强制PIN锁定，要求解锁
+  bool locked = bind.mainIsInstalled() || bind.mainGetUnlockPin().isNotEmpty; // 只要有 PIN 就锁定
   final scrollController = ScrollController();
 
   @override
@@ -1476,7 +1478,8 @@ class _SafetyState extends State<_Safety> with AutomaticKeepAliveClientMixin {
         _OptionCheckBox(context, 'allow-only-conn-window-open-tip',
             'allow-only-conn-window-open',
             reverse: false, enabled: enabled),
-      if (bind.mainIsInstalled() && !isUnlockPinDisabled()) unlockPin()
+      // if (bind.mainIsInstalled() && !isUnlockPinDisabled()) unlockPin()
+	  if (true) unlockPin()  // 绕过 UI 隐藏条件,强制允许使用 PIN 码解锁
     ]);
   }
 
@@ -1789,7 +1792,8 @@ class _SafetyState extends State<_Safety> with AutomaticKeepAliveClientMixin {
       changeUnlockPinDialog(unlockPin.value, update);
     }
 
-    final isOptFixed = isOptionFixed(kOptionWhitelist);
+    // final isOptFixed = isOptionFixed(kOptionWhitelist);
+	final isOptFixed = true; // 想允许用户修改PIN码，用 false；如果不想，用 true
     return GestureDetector(
       child: Obx(() => Row(
             children: [
