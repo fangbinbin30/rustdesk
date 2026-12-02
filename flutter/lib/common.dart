@@ -4224,7 +4224,7 @@ List<String> getPrinterNames() {
   }
 }
 
-String _appName = '';
+String _appName = 'RMRemoteAPP';
 String get appName {
   if (_appName.isEmpty) {
     _appName = bind.mainGetAppNameSync();
